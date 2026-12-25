@@ -11,6 +11,7 @@ return {
         GitAdd = "",
         GitChange = "",
         GitDelete = "",
+        Clock = "󰔟",
       },
       -- modify variables used by heirline but not defined in the setup call directly
       status = {
@@ -156,13 +157,22 @@ return {
             },
           },
         },
-        -- the final component of the NvChad statusline is the navigation section
-        -- this is very similar to the previous current working directory section with the icon
-        { -- make nav section with icon border
+        -- the final component of the NvChad statusline is the navigation + clock section
+        { -- make nav section with icon border and clock
           -- define a custom component with just a file icon
           status.component.builder {
             { provider = require("astroui").get_icon "ScrollText" },
             { provider = " %4l/%L:%-3c %3p%%" },
+            { provider = "  " },
+            {
+              provider = function()
+                local time = os.date "%H:%M"
+                ---@cast time string
+                return status.utils.stylize(time, {
+                  icon = { kind = "Clock", padding = { right = 1 } },
+                })
+              end,
+            },
             -- add padding after icon
             padding = { right = 1 },
             -- set the icon foreground
@@ -173,9 +183,30 @@ return {
               separator = "right",
               color = { main = "nav_icon_bg", left = "file_info_bg" },
             },
+            update = {
+              "User",
+              "ModeChanged",
+              callback = vim.schedule_wrap(function(_, args)
+                if
+                  (args.event == "User" and args.match == "UpdateTime")
+                  or (args.event == "ModeChanged" and args.match:match ".*:.*")
+                then
+                  vim.cmd.redrawstatus()
+                end
+              end),
+            },
           },
         },
       }
+
+      -- update the clock every minute
+      vim.uv.new_timer():start(
+        (60 - tonumber(os.date "%S")) * 1000,
+        60000,
+        vim.schedule_wrap(function()
+          vim.api.nvim_exec_autocmds("User", { pattern = "UpdateTime", modeline = false })
+        end)
+      )
     end,
   },
 }
