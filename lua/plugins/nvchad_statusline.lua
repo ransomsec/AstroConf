@@ -1,3 +1,6 @@
+-- Custom NvChad-style statusline on top of AstroUI/Heirline.
+-- Keep the AstroUI icon/separator/color extensions below in sync when updating
+-- AstroNvim; the clock is refreshed by the minute timer at the bottom.
 return {
   {
     "AstroNvim/astroui",

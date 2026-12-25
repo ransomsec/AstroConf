@@ -1,3 +1,5 @@
+-- Lazy-load the Markdown renderer only for markdown buffers.
+-- Uses standalone mini.icons instead of the full mini.nvim suite.
 return {
   "MeanderingProgrammer/render-markdown.nvim",
   ft = { "markdown" },
