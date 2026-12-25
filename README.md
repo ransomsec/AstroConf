@@ -1,6 +1,6 @@
 # Ransomsec's AstroNvim Config
 
-**NOTE:** AstroNvim v6+
+**NOTE:** AstroNvim v7+
 
 ## 🛠️ Installation
 
