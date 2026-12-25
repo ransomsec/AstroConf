@@ -3,8 +3,10 @@
 
 -- Neovide Config Start
 if vim.g.neovide then
-  -- vim.o.guifont = "Victor Mono:h14" -- text below applies for VimScript
-  vim.o.guifont = "SF Mono:h14" -- text below applies for VimScript
+  -- vim.o.guifont = "Victor Mono:h12" -- text below applies for VimScript
+  -- vim.o.guifont = "SF Mono:h12" -- text below applies for VimScript
+  vim.o.guifont = "openmono nerd:h12"
+  -- vim.o.guifont = "CaskaydiaCove Nerd Font:h12"
 end
 
 vim.g.neovide_hide_mouse_when_typing = true
